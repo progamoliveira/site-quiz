@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz — Tecnologia</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Tela inicial: pede nome -->
+    <section id="start-screen" class="card start-screen">
+      <h1>Quiz de Desenvolvimento Web</h1>
+      <p class="lead">Antes de começar, digite seu nome:</p>
+      <input id="username" type="text" placeholder="Seu nome" autocomplete="off" />
+      <div class="actions">
+        <button id="start-btn" class="btn primary" aria-label="Iniciar quiz">Iniciar</button>
+      </div>
+      <p class="hint">Resposta correta será mostrada quando você errar. Boa sorte! 💡</p>
+    </section>
+
+    <!-- Área do quiz -->
+    <section id="quiz-screen" class="card hidden" aria-live="polite">
+      <header class="quiz-header">
+        <div>
+          <h2 id="quiz-title">Pergunta</h2>
+          <div id="progress" class="progress">Questão <span id="current">1</span> / <span id="total">4</span></div>
+        </div>
+        <div class="user-tag">Jogador: <strong id="player-name"></strong></div>
+      </header>
+
+      <div id="question-card" class="question-card">
+        <h3 id="question">Carregando...</h3>
+        <div id="answer-buttons" class="answers" role="list"></div>
+      </div>
+
+      <div class="controls">
+        <button id="next-btn" class="btn primary" disabled>Próxima</button>
+        <button id="quit-btn" class="btn ghost">Sair</button>
+      </div>
+    </section>
+
+    <!-- Resultado -->
+    <section id="result-screen" class="card hidden">
+      <h2>Resultado de <span id="result-player"></span></h2>
+
+      <div class="result-grid">
+        <div class="stat">
+          <div class="stat-value" id="correct-count">0</div>
+          <div class="stat-label">Acertos</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="wrong-count">0</div>
+          <div class="stat-label">Erros</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value" id="percent">0%</div>
+          <div class="stat-label">Aproveitamento</div>
+        </div>
+      </div>
+
+      <div id="performance-message" class="performance message"></div>
+
+      <div class="chart-wrap">
+        <canvas id="result-chart" aria-label="Gráfico de desempenho"></canvas>
+      </div>
+
+      <div class="actions">
+        <button id="restart-btn" class="btn primary">Refazer Quiz</button>
+        <button id="home-btn" class="btn ghost">Voltar ao Início</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
